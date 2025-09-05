@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Trio P</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .cv-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .name {
+            font-size: 3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+            to { text-shadow: 2px 2px 20px rgba(255,255,255,0.5); }
+        }
+
+        .title {
+            font-size: 1.2em;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateX(-20px);
+            animation: fadeInLeft 0.6s ease-out forwards;
+        }
+
+        .section:nth-child(1) { animation-delay: 0.2s; }
+        .section:nth-child(2) { animation-delay: 0.4s; }
+        .section:nth-child(3) { animation-delay: 0.6s; }
+        .section:nth-child(4) { animation-delay: 0.8s; }
+
+        @keyframes fadeInLeft {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .section-title {
+            font-size: 1.8em;
+            color: #667eea;
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 3px solid #667eea;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: #764ba2;
+            animation: expandLine 1s ease-out 1s forwards;
+        }
+
+        @keyframes expandLine {
+            to { width: 50px; }
+        }
+
+        .experience-item {
+            background: #f8f9ff;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .experience-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+            background: #f0f2ff;
+        }
+
+        .company {
+            font-weight: bold;
+            font-size: 1.2em;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .year {
+            color: #667eea;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .education, .hobby, .motto {
+            background: #f8f9ff;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #e1e5ff;
+        }
+
+        .motto-text {
+            font-style: italic;
+            font-size: 1.1em;
+            color: #555;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        .interactive-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .interactive-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .skills-container {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .skill-bar {
+            background: #e1e5ff;
+            height: 20px;
+            border-radius: 10px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            width: 0;
+            transition: width 2s ease;
+        }
+
+        .skill-label {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .cv-container {
+                margin: 10px;
+            }
+            
+            .header {
+                padding: 30px 20px;
+            }
+            
+            .name {
+                font-size: 2.5em;
+            }
+            
+            .content {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cv-container">
+        <div class="header">
+            <h1 class="name">TRIO P</h1>
+            <p class="title">Software Developer</p>
+        </div>
+        
+        <div class="content">
+            <div class="section">
+                <h2 class="section-title">Pengalaman Kerja</h2>
+                <div class="experience-item" onclick="highlightItem(this)">
+                    <div class="company">Developer Microsoft</div>
+                    <div class="year">2020</div>
+                </div>
+                <div class="experience-item" onclick="highlightItem(this)">
+                    <div class="company">Developer Gojek</div>
+                    <div class="year">2022</div>
+                </div>
+                <div class="experience-item" onclick="highlightItem(this)">
+                    <div class="company">Developer BCG</div>
+                    <div class="year">2023 - Sekarang</div>
+                </div>
+                <button class="interactive-btn" onclick="toggleSkills()">Lihat Skills</button>
+                <div class="skills-container" id="skillsContainer">
+                    <div class="skill-label">JavaScript</div>
+                    <div class="skill-bar"><div class="skill-progress" data-width="90"></div></div>
+                    <div class="skill-label">Python</div>
+                    <div class="skill-bar"><div class="skill-progress" data-width="85"></div></div>
+                    <div class="skill-label">React</div>
+                    <div class="skill-bar"><div class="skill-progress" data-width="80"></div></div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2 class="section-title">Pendidikan</h2>
+                <div class="education">
+                    <strong>S1 Teknik Informatika</strong><br>
+                    Universitas Indonesia
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2 class="section-title">Hobi</h2>
+                <div class="hobby">
+                    📚 Membaca Buku
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2 class="section-title">Motto Hidup</h2>
+                <div class="motto">
+                    <p class="motto-text">"Hidup ini tidak mudah tapi wajib dimenangkan"</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function highlightItem(item) {
+            // Reset semua item
+            const items = document.querySelectorAll('.experience-item');
+            items.forEach(i => i.style.background = '#f8f9ff');
+            
+            // Highlight item yang dipilih
+            item.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+            item.style.color = 'white';
+            
+            // Reset setelah 2 detik
+            setTimeout(() => {
+                item.style.background = '#f8f9ff';
+                item.style.color = 'inherit';
+            }, 2000);
+        }
+
+        function toggleSkills() {
+            const container = document.getElementById('skillsContainer');
+            const btn = event.target;
+            
+            if (container.style.display === 'none' || container.style.display === '') {
+                container.style.display = 'block';
+                btn.textContent = 'Sembunyikan Skills';
+                
+                // Animate skill bars
+                setTimeout(() => {
+                    const progressBars = document.querySelectorAll('.skill-progress');
+                    progressBars.forEach(bar => {
+                        const width = bar.dataset.width;
+                        bar.style.width = width + '%';
+                    });
+                }, 100);
+            } else {
+                container.style.display = 'none';
+                btn.textContent = 'Lihat Skills';
+            }
+        }
+
+        // Tambah efek hover pada motto
+        const motto = document.querySelector('.motto-text');
+        motto.addEventListener('mouseover', function() {
+            this.style.transform = 'scale(1.05)';
+            this.style.transition = 'transform 0.3s ease';
+        });
+
+        motto.addEventListener('mouseout', function() {
+            this.style.transform = 'scale(1)';
+        });
+
+        // Animasi typing untuk nama
+        function typeWriter(element, text, speed = 100) {
+            let i = 0;
+            element.innerHTML = '';
+            
+            function typing() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(typing, speed);
+                }
+            }
+            typing();
+        }
+
+        // Jalankan animasi typing saat halaman dimuat
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                const nameElement = document.querySelector('.name');
+                const originalText = nameElement.textContent;
+                typeWriter(nameElement, originalText, 150);
+            }, 500);
+        });
+
+        // Tambah efek klik pada seluruh CV
+        document.addEventListener('click', function(e) {
+            // Buat efek ripple
+            const ripple = document.createElement('div');
+            ripple.style.position = 'fixed';
+            ripple.style.borderRadius = '50%';
+            ripple.style.background = 'rgba(102, 126, 234, 0.3)';
+            ripple.style.transform = 'scale(0)';
+            ripple.style.animation = 'ripple 0.6s linear';
+            ripple.style.left = (e.clientX - 25) + 'px';
+            ripple.style.top = (e.clientY - 25) + 'px';
+            ripple.style.width = '50px';
+            ripple.style.height = '50px';
+            ripple.style.pointerEvents = 'none';
+            ripple.style.zIndex = '9999';
+            
+            document.body.appendChild(ripple);
+            
+            setTimeout(() => {
+                document.body.removeChild(ripple);
+            }, 600);
+        });
+
+        // Tambah keyframes untuk ripple effect
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
+
+
